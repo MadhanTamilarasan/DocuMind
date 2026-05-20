@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocuMind — AI Document Intelligence API</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <!-- Top Glow Effect -->
+    <div class="glow-bg"></div>
+
+    <!-- Main Header -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-brain logo-icon"></i>
+            <span class="logo-text">Docu<span class="highlight">Mind</span></span>
+        </div>
+        <div class="api-badge" id="api-status-badge">
+            <span class="pulse-dot green"></span>
+            <span class="badge-label">Cohere API Active</span>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero-section" id="hero-sec">
+            <h1>AI-Powered Document Intelligence</h1>
+            <p class="subtitle">Upload complex documents, extract structured schemas, and perform high-precision Q&A with confidence ratings using Cohere Command R+.</p>
+        </section>
+
+        <!-- Dropzone Section -->
+        <section class="upload-section" id="upload-sec">
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="icon-wrapper">
+                        <i class="fa-solid fa-cloud-arrow-up cloud-icon"></i>
+                    </div>
+                    <h3>Drag & Drop your PDF document</h3>
+                    <p>or click to browse from files</p>
+                    <span class="file-limits">PDF format only (Max 25MB)</span>
+                    <input type="file" id="file-input" accept=".pdf" style="display: none;">
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading / Progress Section -->
+        <section class="progress-section hidden" id="progress-sec">
+            <div class="card glass-card">
+                <div class="progress-header">
+                    <h3 class="processing-title"><i class="fa-solid fa-circle-notch fa-spin icon-spin"></i> Processing Document</h3>
+                    <span id="progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progress-bar-fill"></div>
+                </div>
+                
+                <div class="steps-timeline">
+                    <div class="step-item active" id="step-upload">
+                        <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-text">Uploading PDF</div>
+                    </div>
+                    <div class="step-item" id="step-parse">
+                        <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-text">Extracting Text</div>
+                    </div>
+                    <div class="step-item" id="step-ai">
+                        <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-text">AI Analysis</div>
+                    </div>
+                    <div class="step-item" id="step-index">
+                        <div class="step-dot"><i class="fa-solid fa-check"></i></div>
+                        <div class="step-text">Creating Indexes</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Dashboard Dashboard (Hidden initially) -->
+        <section class="dashboard-grid hidden" id="dashboard-sec">
+            <!-- Left Side: Summary & Details -->
+            <div class="dashboard-column left-col">
+                <div class="card glass-card fade-in">
+                    <div class="card-header">
+                        <h2><i class="fa-solid fa-file-invoice doc-icon"></i> Document Analysis</h2>
+                        <button class="btn btn-secondary btn-sm" id="btn-reupload"><i class="fa-solid fa-arrow-up-from-bracket"></i> Upload New</button>
+                    </div>
+                    
+                    <div class="doc-info-block">
+                        <h3 class="doc-title" id="doc-title">Document Title Placeholder</h3>
+                        <div class="doc-meta">
+                            <span class="meta-item"><i class="fa-solid fa-hashtag"></i> ID: <span id="doc-id-label">...</span></span>
+                        </div>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4>Executive Summary</h4>
+                        <p class="summary-paragraph" id="doc-summary">Loading executive summary...</p>
+                    </div>
+
+                    <div class="doc-section">
+                        <h4>Key Takeaways</h4>
+                        <ul class="takeaways-list" id="doc-takeaways">
+                            <!-- Bullet points injected here -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side: Multi-Tab Panel -->
+            <div class="dashboard-column right-col">
+                <div class="tabs-container glass-card fade-in">
+                    <div class="tabs-header">
+                        <button class="tab-btn active" data-tab="tab-entities">
+                            <i class="fa-solid fa-tags"></i> Extracted Entities
+                        </button>
+                        <button class="tab-btn" data-tab="tab-qa">
+                            <i class="fa-solid fa-comments"></i> Ask Document
+                        </button>
+                        <button class="tab-btn" data-tab="tab-api">
+                            <i class="fa-solid fa-terminal"></i> API Sandbox
+                        </button>
+                    </div>
+
+                    <div class="tab-content active" id="tab-entities">
+                        <div class="entities-filter">
+                            <span class="filter-chip active" data-filter="all">All</span>
+                            <span class="filter-chip" data-filter="Organization">Orgs</span>
+                            <span class="filter-chip" data-filter="Person">People</span>
+                            <span class="filter-chip" data-filter="Date">Dates</span>
+                            <span class="filter-chip" data-filter="Currency">Currency</span>
+                            <span class="filter-chip" data-filter="Location">Locations</span>
+                        </div>
+                        <div class="entities-grid" id="entities-grid">
+                            <!-- Entity badges injected here -->
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-qa">
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="chat-message system">
+                                    <div class="avatar"><i class="fa-solid fa-robot"></i></div>
+                                    <div class="message-bubble">
+                                        Hello! I have fully indexed this document. Feel free to ask any questions. I'll provide structured answers, page references, and confidence scores.
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="chat-input-wrapper">
+                                <input type="text" id="chat-input" placeholder="e.g. What is the contract duration or liability cap?">
+                                <button id="chat-send" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-content" id="tab-api">
+                        <div class="api-sandbox">
+                            <div class="api-selector">
+                                <button class="api-endpoint-btn active" data-endpoint="upload">POST /upload</button>
+                                <button class="api-endpoint-btn" data-endpoint="status">GET /tasks/{id}</button>
+                                <button class="api-endpoint-btn" data-endpoint="query">POST /query</button>
+                            </div>
+                            <div class="code-header">
+                                <span id="api-req-method" class="method-badge post">POST</span>
+                                <span id="api-req-url" class="api-url-path">/api/v1/documents/upload</span>
+                                <button class="copy-btn" id="btn-copy-code"><i class="fa-solid fa-copy"></i> Copy</button>
+                            </div>
+                            <pre class="code-block"><code id="code-snippet" class="language-bash">curl -X POST "http://localhost:8000/api/v1/documents/upload" \
+  -H "accept: application/json" \
+  -H "Content-Type: multipart/form-data" \
+  -F "file=@your_contract.pdf"</code></pre>
+                            
+                            <h4>Response Output</h4>
+                            <pre class="response-block"><code id="response-snippet" class="language-json">{}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-bottom">
+        <p>DocuMind Document Intelligence Engine — Powered by Cohere AI & PyMuPDF</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="/static/app.js"></script>
+</body>
+</html>
